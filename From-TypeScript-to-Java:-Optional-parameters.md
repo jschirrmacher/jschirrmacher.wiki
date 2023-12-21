@@ -32,6 +32,8 @@ So I define two functions, one with and one without the parameter.
 
 If I have more parameters, this can be time-consuming, as I have to define all the variants that I need. With a library, I don't necessarily know what is needed, so there can be many variants.
 
+## Parameter class
+
 One possibility would be to define a separate option class in which the actual parameters can be set using the setter method and all other parameters can be left at their default value. Sounds complicated. And it is:
 
 ```java
