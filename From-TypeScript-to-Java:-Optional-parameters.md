@@ -1,5 +1,3 @@
-# Optional Parameters
-
 In Typescript, I sometimes write functions that accept optional parameters.
 
 ```ts
@@ -12,7 +10,9 @@ function test(value = true) {
 }
 ```
 
-The usual way in Java for something like this looks like this, which is called 'Function Overloading':
+The usual way in Java for something like this looks like this, which is called
+
+## Function Overloading
 
 ```java
 public void test(boolean value) {
