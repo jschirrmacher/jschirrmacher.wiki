@@ -1,6 +1,12 @@
-# Optional Parameters
+For several years now, I've programmed in Typescript and I liked it very much because of its simplicity and yet powerful type safety in contrast to JavaScript.
 
-In Typescript, I sometimes write functions that accept optional parameters.
+However, a lot of people in my company (a large entrprise) use Java as their preferred programming language. To understand better, what they like with Java, but also because it is easier to maintain the software in the team, I wanted to use Java myself.
+
+This text contains my experiences on my journey from TypeScript to Java.
+
+## Optional Parameters
+
+In TypeScript, I sometimes write functions that accept optional parameters.
 
 ```ts
 function test(value = true) {
