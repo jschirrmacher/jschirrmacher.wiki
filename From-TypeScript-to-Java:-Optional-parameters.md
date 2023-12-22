@@ -14,7 +14,9 @@ function test(value = true) {
 
 Callers can call this function with or without the parameter value.
 
-The usual way in Java for something like this looks like this, which is called 'Function Overloading':
+The usual way in Java for something like this looks like this, which is called
+
+## Function Overloading
 
 ```java
 public void test(boolean value) {
