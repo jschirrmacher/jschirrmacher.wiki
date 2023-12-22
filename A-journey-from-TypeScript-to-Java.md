@@ -172,7 +172,7 @@ public class testController {
   private final TestService testService;
 
   @GetMapping("")
-  public listTests(@RequestParam Optional<boolean> sortDescending) {
+  public ResponseEntity<List<Test>> listTests(@RequestParam Optional<boolean> sortDescending) {
     List<Test> list = testService.getTests();
     if (sortDescending.isPresent() && sortDescending.value) {
       return ResponseEntity.ok(Collections.sort(list, Comparator.comparing(Test::getName));
@@ -182,3 +182,21 @@ public class testController {
   }
 }
 ```
+
+## defaultValue
+
+Even better would be though, to use a `defaultValue`, which implicitly makes the parameter optional, but also sets a value if it is omitted. The `listTests` method would then look like this:
+
+```java
+  @GetMapping("")
+  public ResponseEntity<List<Test>> listTests(@RequestParam(defaultValue="true") boolean sortDescending) {
+    List<Test> list = testService.getTests();
+    if (sortDescending) {
+      return ResponseEntity.ok(Collections.sort(list, Comparator.comparing(Test::getName));
+    } else {
+      return ResponseEntity.ok(list);
+    }
+  }
+```
+
+You should notice, that the boolean value for the parameter is specified as a string (`"true"`) in the `defaultValue`. This is because of HTTP query parameters always are strings. The conversion to a boolean value is - again implicitly - done when calling the controller method with the boolean parameter.
