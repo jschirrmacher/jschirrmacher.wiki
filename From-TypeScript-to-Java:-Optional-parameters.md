@@ -1,3 +1,5 @@
+# Optional Parameters
+
 In Typescript, I sometimes write functions that accept optional parameters.
 
 ```ts
@@ -10,9 +12,9 @@ function test(value = true) {
 }
 ```
 
-The usual way in Java for something like this looks like this, which is called
+Callers can call this function with or without the parameter value.
 
-## Function Overloading
+The usual way in Java for something like this looks like this, which is called 'Function Overloading':
 
 ```java
 public void test(boolean value) {
@@ -32,8 +34,6 @@ So I define two functions, one with and one without the parameter.
 
 If I have more parameters, this can be time-consuming, as I have to define all the variants that I need. With a library, I don't necessarily know what is needed, so there can be many variants.
 
-## Parameter class
-
 One possibility would be to define a separate option class in which the actual parameters can be set using the setter method and all other parameters can be left at their default value. Sounds complicated. And it is:
 
 ```java
@@ -44,22 +44,19 @@ public class TestOptions {
 
   public void setParam1(boolean value) {
     param1 = value;
-    return this;
   }
 
   public void setParam2(String value) {
     param2 = value;
-    return this;
   }
 
   public void setParam3(int value) {
     param3 = value;
-    return this;
   }
 }
 
 public class TestClass {
-  public void test(TestOptions params) {
+  public static void test(TestOptions params) {
     if (params.param1) {
       // do whatever should be done if value = true
     } else {
@@ -73,14 +70,71 @@ public class TestClass {
 The caller needs to instantiate an object of `TestOptions` prior to call the `test` function:
 
 ```java
-TestParams params = new TestOptions();
-params.setParam1(true).setParam2("Hi"); // and omit param3 in this example
-test(params);
+TestOptions params = new TestOptions();
+params.setParam1(true);
+params.setParam2("Hi");
+// and omit param3 in this example
+TestClass.test(params);
+```
+
+## Fluent interface
+
+By making the setters fluent, this can be simplified. Fluent means, that each setter returns `this` so that the calls can be chained together:
+
+```java
+public TestOptions setParam1(boolean value) {
+  param1 = value;
+  return this;
+}
+
+public TestOptions setParam2(String value) {
+  param2 = value;
+  return this;
+}
+
+public TestOptions setParam3(int value) {
+  param3 = value;
+  return this;
+}
+```
+
+With these setters, the caller can create the parameters this way:
+
+```java
+TestOptions params = new TestOptions().setParam1(true).setParam2("Hi");
+```
+
+## Annotations
+
+[Lombok](https://projectlombok.org/) can help to omit to write a lot of boilerplate code by providing annotations. With these, the code for the `TestOptions` shrinks to
+
+```java
+@Accessors(fluent = true, chain = true)
+@Data
+public class TestOptions {
+  public boolean param1;
+  public String param2;
+  public int param3;
+
+  public static TestOptions create() {
+    return new TestOptions();
+  }
+}
+```
+
+`@Data` is required to omit writing getters and setters. You would get the same methods, if you would annotate with both, `@Getter` and `@Setter`.
+
+Regrettably, `@Accessors` is only experimental in Lombok, so this might change in future versions. It modifies the getters and setters to be fluent (without `get` and `set` prefixes), and to be chainable, by returning `this` in each setter.
+
+Setting `fluent=true` makes the setters not have a `set` prefix, so creation of the `TestOptions` looks like this:
+
+```java
+TestOptions params = new TestOptions().param1(true).param2("Hi");
 ```
 
 ## `Optional` class
 
-Another possibility would be optional parameters:
+Java also brings another helpful class, `Optional`. As the name suggests, it does exactly what it is meant for:
 
 ```java
 public void test(Optional<boolean> value) {
