@@ -1,8 +1,23 @@
 For several years now, I've programmed in Typescript and I liked it very much because of its simplicity and yet powerful type safety in contrast to JavaScript.
 
-However, a lot of people in my company (a large entrprise) use Java as their preferred programming language. To understand better, what they like with Java, but also because it is easier to maintain the software in the team, I wanted to use Java myself.
+However, a lot of people in my company (a large enterprise) use Java as their preferred programming language. To understand better, what they like with Java, but also because it is easier to maintain the software in the team, I wanted to use Java myself.
 
 This text contains my experiences on my journey from TypeScript to Java.
+
+## Equality of strings
+
+The first thing a stumbled upon might be a real beginner problem. I expected that I could compare strings very similar to TypeScript with the equality operator. Sure, the `===` operator in TypeScript is very special, and the IDE protects you to use it in Java. However, it doesn't protect you to use the 'normal' `==` equality operator for strings. But
+
+```java
+String param = "expected";
+if (param === "expected") { ... }
+```
+
+doesn't work! Since `String` is a class, the value of `param` and "expected" represent different objects. And equality in Java means that the _same_ object is referenced, so the comparison returns `false`. You need to use a more verbose form:
+
+```java
+if (param.equals("expected")) { ... }
+```
 
 ## Optional Parameters
 
@@ -142,7 +157,7 @@ TestOptions params = new TestOptions().param1(true).param2("Hi");
 
 ## `Optional` class
 
-Java also brings another helpful class, `Optional`. As the name suggests, it does exactly what it is meant for:
+Java also brings another class, `Optional`. As the name suggests, it does exactly what it is meant for:
 
 ```java
 public void test(Optional<boolean> value) {
@@ -162,7 +177,7 @@ test(Optional.of(true))
 
 But I can't leave the parameter out either, I have to specify `Optional.empty()`. If the value you want to use as the parameter might be nullable as well, you also cannot put `null` into the `of()` method. Otherwise, you would get a NullPointerException. You would need to use `Optional.ofNullable(value)`.
 
-So this is not really a viable solution for optional parameters. Nevertheless, it can be helpful, for example, if you create a REST service using Spring Boot framework. In this case, Annotations are used to define Parameters in a MVC controller.
+So this is not really a viable solution for optional parameters. It can be more helpful, for example, if you create a REST service using Spring Boot framework. In this case, Annotations are used to define Parameters in a MVC controller.
 
 ```java
 @RestController
@@ -183,9 +198,18 @@ public class testController {
 }
 ```
 
+However, this also might be easier to be implemented by using method overloading. `Optional` actually seems to be best suited for return values. If you, for example want to access a single value from the database, and this value doesn't exist, an `Optional` return value from a service might be easier to check than a `null` value:
+
+```java
+@GetMapping("/{id}")
+public ResponseEntity<String> getOptionalValue(@PathVariable String id) {
+  return ResponseEntity.ok(demoService.getOptionalValue(id).orElse("Not found"));
+}
+```
+
 ## defaultValue
 
-Even better would be though, to use a `defaultValue`, which implicitly makes the parameter optional, but also sets a value if it is omitted. The `listTests` method would then look like this:
+For the original problem, default values in services, it would be better to use a `defaultValue` property of `@RequestParam` annotaion, which implicitly makes the parameter optional, but also sets a value if it is omitted. The `listTests` method would then look like this:
 
 ```java
   @GetMapping("")
