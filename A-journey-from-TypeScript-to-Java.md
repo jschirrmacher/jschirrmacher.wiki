@@ -10,7 +10,7 @@ The first thing a stumbled upon might be a real beginner problem. I expected tha
 
 ```java
 String param = "expected";
-if (param === "expected") { ... }
+if (param == "expected") { ... }
 ```
 
 doesn't work! Since `String` is a class, the value of `param` and "expected" represent different objects. And equality in Java means that the _same_ object is referenced, so the comparison returns `false`. You need to use a more verbose form:
