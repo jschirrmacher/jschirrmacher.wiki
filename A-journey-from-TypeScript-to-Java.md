@@ -40,7 +40,7 @@ if (myObject?.value()?.getTime() > Date.now()) {
 
 The `?` means that when we get an `undefined`, just stop evaluating, returning `undefined` (which is falsy) to be used as the result of the expression. This is a very compact and, if you understand the syntax, readable form.
 
-In Java, there is no such thing as a `?` operator, we have to check every possible null value. Also, Java uses different types for numbers, `int` or `long`, so we need to decide, what `value()` should return. If we want to use `null` as well, both types won't allow that. To make things even more difficult, there is no such thing as Union Types in Java. But there is an alternative: instead of using the native `int` or `long` types, use the classes `Int` or `Long` (with capital first letter) for the return value of `value()` instead! They may be null (as all objects).
+In Java, there is no such thing as a optional chaining `?.` operator, we have to check every possible null value. Also, Java uses different types for numbers, `int` or `long`, so we need to decide, what `value()` should return. If we want to use `null` as well, both types won't allow that. To make things even more difficult, there is no such thing as Union Types in Java. But there is an alternative: instead of using the native `int` or `long` types, use the classes `Int` or `Long` (with capital first letter) for the return value of `value()` instead! They may be null (as all objects).
 
 ```java
 if (myObject != null
