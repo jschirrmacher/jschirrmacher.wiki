@@ -3,7 +3,7 @@
 As you see in my previous examples, in Java it is necessary to use the data type in the definition of a variable. So, in Typescript, a definition with a value that looks like
 
 ```ts
-const string = functionThatReturnsAString()
+const string = functionThatReturnsAString();
 ```
 
 This needs to be like this in Java:
@@ -31,4 +31,4 @@ The Java compiler computes the actual type automatically then ('inference'). I j
 In fact, TypeScript also has a `var` keyword, though I never would use it, but instead only use `const` or - in rare cases - `let`. Differencing between variables that can change (`let`) later and those which may not be changed (`const` - an immutable value) is a very useful feature to avoid unwanted changes.
 
 [Next article: Optional parameters and defaults](optional-and-default.md)\
-[Back to the Java Journey](../A-journey-from-TypeScript-to-Java.md)
+[Back to the Java Journey](A-journey-from-TypeScript-to-Java.md)

@@ -30,4 +30,4 @@ if (myObject != null
 ```
 
 [Next article: Type specifications](type-specifications.md)\
-[Back to the Java Journey](../A-journey-from-TypeScript-to-Java.md)
+[Back to the Java Journey](A-journey-from-TypeScript-to-Java.md)
