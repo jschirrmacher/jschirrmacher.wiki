@@ -206,4 +206,4 @@ For the original problem, default values in services, it would be better to use 
 
 You should notice, that the boolean value for the parameter is specified as a string (`"true"`) in the `defaultValue`. This is because of HTTP query parameters always are strings. The conversion to a boolean value is - again implicitly - done when calling the controller method with the boolean parameter.
 
-[Back to the Java Journey](A-journey-from-TypeScript-to-Java.md)
+[Back to the Java Journey](A-journey-from-TypeScript-to-Java)

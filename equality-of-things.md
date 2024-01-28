@@ -33,5 +33,5 @@ class Test {
 
 In my opinion, this is not very intuitive, but it might have its origin in my way from TypeScript. Regrettably, Java implements function overloading only in a few cases (like the above) and doesn't give us the opportunity to define them ourselves. Else, I would create a `MyString` class and define a `==` method to compare strings like numbers.
 
-[Next article: Fun with null values](null-values.md)\
-[Back to the Java Journey](A-journey-from-TypeScript-to-Java.md)
+[Next article: Fun with null values](null-values)\
+[Back to the Java Journey](A-journey-from-TypeScript-to-Java)

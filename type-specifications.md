@@ -30,5 +30,5 @@ The Java compiler computes the actual type automatically then ('inference'). I j
 
 In fact, TypeScript also has a `var` keyword, though I never would use it, but instead only use `const` or - in rare cases - `let`. Differencing between variables that can change (`let`) later and those which may not be changed (`const` - an immutable value) is a very useful feature to avoid unwanted changes.
 
-[Next article: Optional parameters and defaults](optional-and-default.md)\
-[Back to the Java Journey](A-journey-from-TypeScript-to-Java.md)
+[Next article: Optional parameters and defaults](optional-and-default)\
+[Back to the Java Journey](A-journey-from-TypeScript-to-Java)
