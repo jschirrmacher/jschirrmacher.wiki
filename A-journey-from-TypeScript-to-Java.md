@@ -50,6 +50,36 @@ if (myObject != null
 }
 ```
 
+## Type specifications
+
+As you see in my previous examples, in Java it is necessary to use the data type in the definition of a variable. So, a definition with a value that looks like
+
+```ts
+const string = functionThatReturnsAString()
+```
+
+in TypeScript, needs to be like this in Java:
+
+```java
+String string = functionThatReturnsAString();
+```
+
+This is particularly strange, if you have a value that needs to be explicitly converted to a string:
+
+```java
+String string = functionThatReturnsAnObject().toString();
+```
+
+But, to the rescue, at least with Java 10 or higher, instead of the data type, one can use the `var` keyword (which is rather a reserved type name, to be exact), so that it looks similar to TypeScript:
+
+```java
+var string = functionThatReturnsAnObject().toString();
+```
+
+The Java compiler computes the actual type automatically then ('inference').
+
+In fact, TypeScript also has a `var` keyword, though I never would use it, but instead only use `const` or - in rare cases - `let`. Differencing between variables that can change (`let`) later and those which may not be changed (`const` - an immutable value) is a very useful feature to avoid unwanted changes.
+
 ## Optional Parameters
 
 In TypeScript, I sometimes write functions that accept optional parameters.
