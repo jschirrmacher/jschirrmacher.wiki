@@ -8,3 +8,6 @@ This series of articles contains my experiences on my journey from TypeScript to
 2. [Fun with null values](null-values)
 3. [Why the hell do I need to specify types?](type-specifications)
 4. [Optional values and defaults](optional-and-default)
+5. (planned) Mapping objects
+6. (planned) Using databases
+7. (planned) Spice your functions with curry
