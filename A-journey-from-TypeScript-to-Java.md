@@ -10,4 +10,4 @@ This series of articles contains my experiences on my journey from TypeScript to
 4. [Optional values and defaults](optional-and-default)
 5. (planned) Mapping objects
 6. (planned) Using databases
-7. (planned) Spice your functions with curry
+7. (planned) Spice up your functions with curry
