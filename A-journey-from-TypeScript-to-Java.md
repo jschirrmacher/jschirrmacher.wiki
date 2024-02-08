@@ -1,6 +1,6 @@
 For several years now, I've programmed in Typescript and I liked it very much because of its simplicity and yet powerful type safety in contrast to JavaScript.
 
-However, a lot of people in my company (a large enterprise) use Java as their preferred programming language. To understand better, what they like with Java, but also because it is easier to maintain the software in the team, I wanted to use Java myself.
+However, a lot of people in my company (a large enterprise) use Java as their preferred programming language. To understand better, what they like with Java, but also because it is easier to maintain the software in the team, I wanted to learn Java myself.
 
 This series of articles contains my experiences on my journey from TypeScript to Java.
 
