@@ -1,6 +1,6 @@
 # Equality of things: ~~no~~ some objects are equal
 
-The first thing I stumbled upon might be a real beginner problem. I expected that I could compare strings very similar to TypeScript with the equality operator. Sure, the `===` operator in TypeScript is very special, and the IDE protects you to use it in Java. However, it doesn't protect you to use the 'normal' `==` equality operator for strings. But
+The first thing I stumbled upon might be a real beginner problem. I expected that I could compare strings very similar to TypeScript with the equality operator. Sure, the `===` operator in TypeScript is very special, and the IDE stops you from using it in Java. However, it doesn't stops you to use the 'normal' `==` equality operator for strings. But
 
 ```java
 String param = "expected";

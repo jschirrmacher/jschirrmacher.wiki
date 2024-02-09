@@ -23,10 +23,10 @@ When the function is already specifying a return type, specifying the type of th
 But, to the rescue, at least with Java 10 or higher, instead of the data type, one can use the `var` keyword (which is rather a reserved type name, to be exact), so that it looks similar to TypeScript:
 
 ```java
-var string = functionThatReturnsAnObject().toString();
+final var string = functionThatReturnsAnObject().toString();
 ```
 
-The Java compiler computes the actual type automatically then ('inference').
+The Java compiler then also automatically infers the actual type.
 
 In fact, TypeScript also has a `var` keyword, though I never would use it, but instead only use `const` or - in rare cases - `let`. Differencing between variables that can change (`let`) later and those which may not be changed (`const` - an immutable value) is a very useful feature to avoid unwanted changes.
 
