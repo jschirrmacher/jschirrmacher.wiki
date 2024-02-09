@@ -1,6 +1,4 @@
-# Fun with null values
-
-Typescript inherits the sometimes difficult distinction between `undefined` and `null`. Some people might think, this is not really necessary, but it actually has a slightly different meaning: while `null` means that I actually assign a kind of `empty value` to a variable or parameter, `undefined` means more like 'not set'. `null` is rather empty on purpose.
+Typescript inherits the sometimes difficult distinction between `undefined` and `null` from Javascript. Some people might think, this is not really necessary, but the two actually have a slightly different meaning: while `null` means that I actually assigned a kind of `empty value` to a variable or parameter, `undefined` means 'not set'. `null` is rather empty on purpose.
 
 Java doesn't make such a distinction, it only has `null` - which might be sufficient for most use cases.
 
