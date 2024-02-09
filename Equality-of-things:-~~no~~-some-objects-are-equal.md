@@ -1,5 +1,3 @@
-# Equality of things: ~~no~~ some objects are equal
-
 The first thing I stumbled upon might be a real beginner problem. I expected that I could compare strings very similar to TypeScript with the equality operator. Sure, the `===` operator in TypeScript is very special, and the IDE protects you to use it in Java. However, it doesn't protect you to use the 'normal' `==` equality operator for strings. But
 
 ```java
@@ -13,7 +11,7 @@ doesn't work! Since `String` is a class, the value of `param` and "expected" rep
 if (param.equals("expected")) { ... }
 ```
 
-However, on primitive types, equality is implemented just like I would expect. So `a == 5` works if `a` is an `int`. And, surprisingly, if you see a variable defined as `Integer a`, you can use `a == 5`, though `Integer` is a class and `a` therefore is an object of this class. Actually, the `==` operator is defined here kind of overloaded, so the 'normal' rule of non-equality of objects if they are not the same, does not work here.
+However, on primitive types, equality is implemented just like I would expect. So `a == 5` works if `a` is an `int`. And, surprisingly, if you see a variable defined as `Integer a`, you can use `a == 5`, though `Integer` is a class and `a` therefore is an object of this class. Actually, the `==` operator defined here overloads the standard one, so the 'normal' rule of non-equality of objects if they are not the same is not applicable.
 
 Try it out yourself:
 
@@ -31,7 +29,7 @@ class Test {
 }
 ```
 
-In my opinion, this is not very intuitive, but it might have its origin in my way from TypeScript. Regrettably, Java implements function overloading only in a few cases (like the above) and doesn't give us the opportunity to define them ourselves. Else, I would create a `MyString` class and define a `==` method to compare strings like numbers.
+In my opinion, this is not very intuitive, but that might be due to my past in TypeScript. Regrettably, Java implements function overloading only in a few cases (like the above) and doesn't give us the opportunity to define them ourselves. Else, I would create a `MyString` class and define a `==` method to compare strings like numbers.
 
 [Next article: Fun with null values](null-values)\
 [Back to the Java Journey](A-journey-from-TypeScript-to-Java)
