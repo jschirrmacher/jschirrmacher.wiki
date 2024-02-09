@@ -168,3 +168,5 @@ The resulting mapper is not really easier to define or even easier to read. So, 
 
 - you need only a few properties with differing names, or
 - the object structure to get data from is quite complex.
+
+[Back to the Java Journey](A-journey-from-TypeScript-to-Java)
