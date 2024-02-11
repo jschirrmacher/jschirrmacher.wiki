@@ -11,3 +11,9 @@ This series of articles contains my experiences learning Java from a Typescript 
 5. [Mapping objects](mapping-objects)
 6. (planned) Using databases
 7. (planned) Spice up your functions with curry
+
+Many thanks to my friends who helped me with the formulation of my travelogue and showed me new ways:
+
+- @morl99
+- @riesel
+- @qajak
