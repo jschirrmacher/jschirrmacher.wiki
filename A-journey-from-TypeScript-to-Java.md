@@ -8,9 +8,10 @@ This series of articles contains my experiences learning Java from a Typescript 
 2. [Fun with null values](Fun-with-null-values)
 3. [Why the hell do I need to specify types?](type-specifications)
 4. [Optional values and defaults](optional-and-default)
-5. [Mapping objects](mapping-objects)
-6. (planned) Using databases
+5. [Objectifying mappings](mapping-objects)
+6. (planned) Table manners for databases
 7. (planned) Spice up your functions with curry
+8. (planned) Enum-erable charm
 
 Many thanks to my friends who helped me with the formulation of my travelogue and showed me new ways:
 
