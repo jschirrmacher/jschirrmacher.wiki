@@ -1,4 +1,4 @@
-# Mapping objects
+# Objectifying mappings
 
 When data needs to be processed, a very common part is mapping from one data structure to another. Importing files, getting events from a messaging system like Kafka, or sending events to it, persisting data in a database, providing data in a REST API, and so on.
 
