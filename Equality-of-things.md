@@ -1,4 +1,4 @@
-# Equality of things: ~~no~~ some objects are equal
+## ~~No~~ some objects are equal
 
 The first thing I stumbled upon might be a real beginner problem. I expected that I could compare strings very similar to TypeScript with the equality operator. Sure, the `===` operator in TypeScript is very special, and the IDE stops you from using it in Java. However, it doesn't stops you to use the 'normal' `==` equality operator for strings. But
 
@@ -33,5 +33,5 @@ class Test {
 
 In my opinion, this is not very intuitive, but that might be due to my past in TypeScript. Regrettably, Java implements function overloading only in a few cases (like the above) and doesn't give us the opportunity to define them ourselves. Else, I would create a `MyString` class and define a `==` method to compare strings like numbers.
 
-[Next article: Fun with null values](null-values)\
+[Next article: Fun with null values](Fun-with-null-values)\
 [Back to the Java Journey](A-journey-from-TypeScript-to-Java)
