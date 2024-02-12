@@ -7,7 +7,9 @@ String param = "expected";
 if (param == "expected") { ... }
 ```
 
-doesn't work! Since `String` is a class, the value of `param` and "expected" represent different objects. And equality in Java means that the _same_ object is referenced, so the comparison returns `false`. You need to use a more verbose form:
+doesn't work! Since `String` is a class, the value of `param` and "expected" represent different objects. And equality in Java means that the _same_ object is referenced, so the comparison returns `false`. You might already know this behavior from TypeScript when, e.g. comparing `Date`s. Comparing them can best be implemented with the `getTime()` function, which returns the milliseconds since the UNIX epoch.
+
+In Java, comparing is done with an `equals()` method:
 
 ```java
 if (param.equals("expected")) { ... }
