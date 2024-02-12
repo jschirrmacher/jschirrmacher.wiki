@@ -5,7 +5,7 @@ However, a lot of people in my company (a large enterprise) use Java as their pr
 This series of articles contains my experiences learning Java from a Typescript background.
 
 1. [~~No~~ Some objects are equal](equality-of-things)
-2. [Fun with null values](null-values)
+2. [Fun with null values](Fun-with-null-values)
 3. [Why the hell do I need to specify types?](type-specifications)
 4. [Optional values and defaults](optional-and-default)
 5. [Mapping objects](mapping-objects)
