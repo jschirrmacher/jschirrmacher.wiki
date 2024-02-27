@@ -1,12 +1,12 @@
 # Type specifications
 
-As you see in my previous examples, in Java it is necessary to use the data type in the definition of a variable. So, in Typescript, a definition with a value that looks like
+As you saw in my previous examples, Java requires you to specify the data type when defining a variable. While in Typescript, a definition with a value looks like
 
 ```ts
 const string = functionThatReturnsAString();
 ```
 
-This needs to be like this in Java:
+in Java, it requires an additional specification
 
 ```java
 String string = functionThatReturnsAString();
@@ -20,7 +20,7 @@ String string = functionThatReturnsAnObject().toString();
 
 When the function is already specifying a return type, specifying the type of the variable seems to be just overhead. The compiler could just infer the type automatically!
 
-But, to the rescue, at least with Java 10 or higher, instead of the data type, one can use the `var` keyword (which is rather a reserved type name, to be exact), so that it looks similar to TypeScript:
+But to improve the situation in Java 10 and higher, instead of the data type, one can use the `var` keyword (which is rather a reserved type name, to be exact), so that it looks similar to TypeScript:
 
 ```java
 final var string = functionThatReturnsAnObject().toString();
@@ -28,14 +28,14 @@ final var string = functionThatReturnsAnObject().toString();
 
 The Java compiler then also automatically infers the actual type.
 
-In fact, TypeScript also has a `var` keyword, though I never would use it, but instead only use `const` or - in rare cases - `let`. Differencing between variables that can change (`let`) later and those which may not be changed (`const` - an immutable value) is a very useful feature to avoid unwanted changes.
+In fact, TypeScript also has a `var` keyword, though I never would use it, and instead only use `const` or - in rare cases - `let`. Differentiating between variables that can change later (`let`) and those which may not be changed (`const` - an immutable value) is a very useful feature to avoid unwanted changes.
 
 ## Union types
 
 A nice feature of TypeScript is Union Types. They allow to combine multiple types to be used in a clear way:
 
 ```ts
-type Fruit = "apple" | "oramge" | "banana";
+type Fruit = "apple" | "orange" | "banana";
 type DairyProducts = "milk" | "butter";
 
 type Food = Fruit | DairyProducts;
